@@ -37,6 +37,7 @@ Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 
 * [hostinger agency-hosting](hostinger_agency-hosting.md)	 - Agency Hosting commands
 * [hostinger agent-readiness](hostinger_agent-readiness.md)	 - Agent Readiness commands
+* [hostinger ai-router](hostinger_ai-router.md)	 - AI Router commands
 * [hostinger auth](hostinger_auth.md)	 - Sign in and check which credentials are used
 * [hostinger billing](hostinger_billing.md)	 - Billing commands
 * [hostinger completion](hostinger_completion.md)	 - Generate the autocompletion script for the specified shell
@@ -45,9 +46,11 @@ Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 * [hostinger domains](hostinger_domains.md)	 - Domains commands
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
 * [hostinger gpu](hostinger_gpu.md)	 - GPU commands
+* [hostinger horizons](hostinger_horizons.md)	 - Horizons commands
 * [hostinger hosting](hostinger_hosting.md)	 - Hosting commands
 * [hostinger link](hostinger_link.md)	 - Link this directory to a website
 * [hostinger mail](hostinger_mail.md)	 - Mail commands
+* [hostinger managed-apps](hostinger_managed-apps.md)	 - Managed Apps commands
 * [hostinger preview](hostinger_preview.md)	 - Share a local dev server at a temporary public URL
 * [hostinger reach](hostinger_reach.md)	 - Reach commands
 * [hostinger unlink](hostinger_unlink.md)	 - Forget the website this directory is linked to

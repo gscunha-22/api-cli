@@ -5,13 +5,16 @@ import (
 	"fmt"
 	"github.com/hostinger/api-cli/cmd/agency_hosting"
 	"github.com/hostinger/api-cli/cmd/agent_readiness"
+	"github.com/hostinger/api-cli/cmd/ai_router"
 	"github.com/hostinger/api-cli/cmd/billing"
 	"github.com/hostinger/api-cli/cmd/dns"
 	"github.com/hostinger/api-cli/cmd/domains"
 	"github.com/hostinger/api-cli/cmd/ecommerce"
 	"github.com/hostinger/api-cli/cmd/gpu"
+	"github.com/hostinger/api-cli/cmd/horizons"
 	"github.com/hostinger/api-cli/cmd/hosting"
 	"github.com/hostinger/api-cli/cmd/mail"
+	"github.com/hostinger/api-cli/cmd/managed_apps"
 	"github.com/hostinger/api-cli/cmd/preview"
 	"github.com/hostinger/api-cli/cmd/reach"
 	"github.com/hostinger/api-cli/cmd/vps"
@@ -116,6 +119,8 @@ func init() {
 	RootCmd.AddCommand(agency_hosting.GroupCmd)
 	agent_readiness.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(agent_readiness.GroupCmd)
+	ai_router.GroupCmd.GroupID = groupAPI
+	RootCmd.AddCommand(ai_router.GroupCmd)
 	billing.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(billing.GroupCmd)
 	dns.GroupCmd.GroupID = groupAPI
@@ -126,10 +131,14 @@ func init() {
 	RootCmd.AddCommand(ecommerce.GroupCmd)
 	gpu.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(gpu.GroupCmd)
+	horizons.GroupCmd.GroupID = groupAPI
+	RootCmd.AddCommand(horizons.GroupCmd)
 	hosting.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(hosting.GroupCmd)
 	mail.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(mail.GroupCmd)
+	managed_apps.GroupCmd.GroupID = groupAPI
+	RootCmd.AddCommand(managed_apps.GroupCmd)
 	reach.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(reach.GroupCmd)
 	vps.GroupCmd.GroupID = groupAPI

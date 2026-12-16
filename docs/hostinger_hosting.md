@@ -29,6 +29,7 @@ hostinger hosting [flags]
 ### SEE ALSO
 
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
+* [hostinger hosting backups](hostinger_hosting_backups.md)	 - Backups commands
 * [hostinger hosting cache](hostinger_hosting_cache.md)	 - Cache commands
 * [hostinger hosting cdn](hostinger_hosting_cdn.md)	 - CDN commands
 * [hostinger hosting cron-jobs](hostinger_hosting_cron-jobs.md)	 - Cron Jobs commands
@@ -38,11 +39,15 @@ hostinger hosting [flags]
 * [hostinger hosting files](hostinger_hosting_files.md)	 - Files commands
 * [hostinger hosting git](hostinger_hosting_git.md)	 - Git commands
 * [hostinger hosting headless](hostinger_hosting_headless.md)	 - Headless commands
+* [hostinger hosting jobs](hostinger_hosting_jobs.md)	 - Jobs commands
+* [hostinger hosting malware](hostinger_hosting_malware.md)	 - Malware commands
 * [hostinger hosting nodejs](hostinger_hosting_nodejs.md)	 - NodeJS commands
 * [hostinger hosting orders](hostinger_hosting_orders.md)	 - Orders commands
 * [hostinger hosting php](hostinger_hosting_php.md)	 - PHP commands
 * [hostinger hosting pocketbase](hostinger_hosting_pocketbase.md)	 - PocketBase commands
 * [hostinger hosting redirects](hostinger_hosting_redirects.md)	 - Redirects commands
+* [hostinger hosting service-notices](hostinger_hosting_service-notices.md)	 - Service Notices commands
+* [hostinger hosting ssh](hostinger_hosting_ssh.md)	 - SSH commands
 * [hostinger hosting ssl](hostinger_hosting_ssl.md)	 - SSL commands
 * [hostinger hosting websites](hostinger_hosting_websites.md)	 - Websites commands
 

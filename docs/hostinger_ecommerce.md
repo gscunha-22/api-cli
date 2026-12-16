@@ -30,6 +30,7 @@ hostinger ecommerce [flags]
 
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
 * [hostinger ecommerce discounts](hostinger_ecommerce_discounts.md)	 - Discounts commands
+* [hostinger ecommerce integrations](hostinger_ecommerce_integrations.md)	 - Integrations commands
 * [hostinger ecommerce miscellaneous](hostinger_ecommerce_miscellaneous.md)	 - Miscellaneous commands
 * [hostinger ecommerce orders](hostinger_ecommerce_orders.md)	 - Orders commands
 * [hostinger ecommerce payments](hostinger_ecommerce_payments.md)	 - Payments commands
@@ -38,5 +39,6 @@ hostinger ecommerce [flags]
 * [hostinger ecommerce sales-channels](hostinger_ecommerce_sales-channels.md)	 - Sales channels commands
 * [hostinger ecommerce shipping](hostinger_ecommerce_shipping.md)	 - Shipping commands
 * [hostinger ecommerce stores](hostinger_ecommerce_stores.md)	 - Stores commands
+* [hostinger ecommerce taxes](hostinger_ecommerce_taxes.md)	 - Taxes commands
 * [hostinger ecommerce webhooks](hostinger_ecommerce_webhooks.md)	 - Webhooks commands
 

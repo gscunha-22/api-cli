@@ -1,4 +1,9 @@
 {
+  "DNS_addDNSRecordV1": {
+    "command": "hostinger dns records add",
+    "method": "POST",
+    "path": "/api/dns/v1/zones/{domain}/records"
+  },
   "DNS_checkDNSRecordPropagationV1": {
     "command": "hostinger dns propagation check-record",
     "method": "GET",
@@ -38,6 +43,11 @@
     "command": "hostinger dns records update",
     "method": "PUT",
     "path": "/api/dns/v1/zones/{domain}"
+  },
+  "DNS_updateOneDNSRecordV1": {
+    "command": "hostinger dns records update-one",
+    "method": "PATCH",
+    "path": "/api/dns/v1/zones/{domain}/records"
   },
   "DNS_validateDNSRecordsV1": {
     "command": "hostinger dns records validate",
@@ -219,10 +229,10 @@
     "method": "GET",
     "path": "/api/vps/v1/firewall"
   },
-  "VPS_getMetricsV1": {
+  "VPS_getMetricsV2": {
     "command": "hostinger vps virtual-machines metrics",
     "method": "GET",
-    "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/metrics"
+    "path": "/api/vps/v2/virtual-machines/{virtualMachineId}/metrics"
   },
   "VPS_getPostInstallScriptV1": {
     "command": "hostinger vps post-install-scripts get",
@@ -644,6 +654,66 @@
     "method": "POST",
     "path": "/api/agent-readiness/v1/scans"
   },
+  "ai-router_createAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys create",
+    "method": "POST",
+    "path": "/api/ai-router/v1/keys"
+  },
+  "ai-router_deleteAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys delete",
+    "method": "DELETE",
+    "path": "/api/ai-router/v1/keys/{keyId}"
+  },
+  "ai-router_getAIRouterAPIKeyUsageV1": {
+    "command": "hostinger ai-router usage api-key",
+    "method": "GET",
+    "path": "/api/ai-router/v1/usage/keys/{keyId}"
+  },
+  "ai-router_getAIRouterAPIKeysV1": {
+    "command": "hostinger ai-router api-keys list",
+    "method": "GET",
+    "path": "/api/ai-router/v1/keys"
+  },
+  "ai-router_getAIRouterAccountBudgetV1": {
+    "command": "hostinger ai-router budget get",
+    "method": "GET",
+    "path": "/api/ai-router/v1/budget"
+  },
+  "ai-router_getAIRouterAccountUsageV1": {
+    "command": "hostinger ai-router usage get",
+    "method": "GET",
+    "path": "/api/ai-router/v1/usage"
+  },
+  "ai-router_getAIRouterModelsV1": {
+    "command": "hostinger ai-router models list",
+    "method": "GET",
+    "path": "/api/ai-router/v1/models"
+  },
+  "ai-router_revealAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys reveal",
+    "method": "GET",
+    "path": "/api/ai-router/v1/keys/{keyId}/reveal"
+  },
+  "ai-router_rotateAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys rotate",
+    "method": "POST",
+    "path": "/api/ai-router/v1/keys/{keyId}/rotate"
+  },
+  "ai-router_setAIRouterAPIKeyLimitsV1": {
+    "command": "hostinger ai-router api-keys set-limits",
+    "method": "PATCH",
+    "path": "/api/ai-router/v1/keys/{keyId}"
+  },
+  "ai-router_setAIRouterAccountBudgetV1": {
+    "command": "hostinger ai-router budget set",
+    "method": "PUT",
+    "path": "/api/ai-router/v1/budget"
+  },
+  "billing_claimPromotionV1": {
+    "command": "hostinger billing promotions claim",
+    "method": "POST",
+    "path": "/api/billing/v1/promotions/{promotionCode}/claim"
+  },
   "billing_createPurchaseOrderV1": {
     "command": "hostinger billing orders create-purchase",
     "method": "POST",
@@ -664,10 +734,20 @@
     "method": "PATCH",
     "path": "/api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable"
   },
+  "billing_estimateSubscriptionUpgradeV1": {
+    "command": "hostinger billing subscriptions estimate-upgrade",
+    "method": "POST",
+    "path": "/api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate"
+  },
   "billing_getCatalogItemListV1": {
     "command": "hostinger billing catalog list",
     "method": "GET",
     "path": "/api/billing/v1/catalog"
+  },
+  "billing_getClaimablePromotionListV1": {
+    "command": "hostinger billing promotions claimable",
+    "method": "GET",
+    "path": "/api/billing/v1/promotions"
   },
   "billing_getPaymentMethodListV1": {
     "command": "hostinger billing payment-methods list",
@@ -688,6 +768,11 @@
     "command": "hostinger billing payment-methods set-default",
     "method": "POST",
     "path": "/api/billing/v1/payment-methods/{paymentMethodId}"
+  },
+  "billing_upgradeSubscriptionV1": {
+    "command": "hostinger billing subscriptions upgrade",
+    "method": "POST",
+    "path": "/api/billing/v1/subscriptions/{subscriptionId}/upgrade"
   },
   "domains_acceptIncomingDomainMoveV1": {
     "command": "hostinger domains move accept-incoming",
@@ -929,6 +1014,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel"
   },
+  "ecommerce_changeProductTypeV1": {
+    "command": "hostinger ecommerce products change-type",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type"
+  },
   "ecommerce_createADiscountV1": {
     "command": "hostinger ecommerce discounts create",
     "method": "POST",
@@ -954,6 +1044,21 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels"
   },
+  "ecommerce_createAShippingRateV1": {
+    "command": "hostinger ecommerce shipping create-rate",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates"
+  },
+  "ecommerce_createAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping create-zone",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones"
+  },
+  "ecommerce_createATaxRegionV1": {
+    "command": "hostinger ecommerce taxes create-tax-region",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
+  },
   "ecommerce_createAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks create",
     "method": "POST",
@@ -964,10 +1069,20 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/digital"
   },
+  "ecommerce_createOrderDownloadsLinkV1": {
+    "command": "hostinger ecommerce orders create-downloads-link",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link"
+  },
   "ecommerce_createPhysicalProductV1": {
     "command": "hostinger ecommerce products create-physical",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/physical"
+  },
+  "ecommerce_createProductExportLinkV1": {
+    "command": "hostinger ecommerce products create-export-link",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/export-url"
   },
   "ecommerce_createStoreV1": {
     "command": "hostinger ecommerce stores create",
@@ -984,6 +1099,21 @@
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id}"
   },
+  "ecommerce_deleteAShippingRateV1": {
+    "command": "hostinger ecommerce shipping delete-rate",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id}"
+  },
+  "ecommerce_deleteAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping delete-zone",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}"
+  },
+  "ecommerce_deleteATaxRegionV1": {
+    "command": "hostinger ecommerce taxes delete-tax-region",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}"
+  },
   "ecommerce_deleteAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks delete",
     "method": "DELETE",
@@ -993,6 +1123,21 @@
     "command": "hostinger ecommerce stores delete",
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}"
+  },
+  "ecommerce_disableTestPaymentMethodV1": {
+    "command": "hostinger ecommerce payments disable-test-method",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-methods/test"
+  },
+  "ecommerce_disconnectPrintfulV1": {
+    "command": "hostinger ecommerce integrations disconnect-printful",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
+  },
+  "ecommerce_emailInvoiceArchiveV1": {
+    "command": "hostinger ecommerce orders email-invoice-archive",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/invoices/exports"
   },
   "ecommerce_enableManualPaymentMethodV1": {
     "command": "hostinger ecommerce payments enable-manual-method",
@@ -1004,6 +1149,16 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill"
   },
+  "ecommerce_getAnEcommerceWebhookDeliveryV1": {
+    "command": "hostinger ecommerce webhooks delivery",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id}"
+  },
+  "ecommerce_getAnEcommerceWebhookEventPayloadV1": {
+    "command": "hostinger ecommerce webhooks event-payload",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload"
+  },
   "ecommerce_getAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks get",
     "method": "GET",
@@ -1013,6 +1168,16 @@
     "command": "hostinger ecommerce miscellaneous custom-storefront-setup-instructions",
     "method": "GET",
     "path": "/api/ecommerce/v1/miscellaneous/custom-storefront-instructions"
+  },
+  "ecommerce_getPrintfulConnectionV1": {
+    "command": "hostinger ecommerce integrations printful-connection",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
+  },
+  "ecommerce_getQuickLinkSocialProfilesV1": {
+    "command": "hostinger ecommerce stores quick-link-social-profiles",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles"
   },
   "ecommerce_getStoreMetadataV1": {
     "command": "hostinger ecommerce stores metadata",
@@ -1029,10 +1194,30 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/discounts"
   },
+  "ecommerce_listEcommerceWebhookDeliveriesV1": {
+    "command": "hostinger ecommerce webhooks list-deliveries",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries"
+  },
+  "ecommerce_listEcommerceWebhookSamplesV1": {
+    "command": "hostinger ecommerce webhooks list-samples",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/samples"
+  },
   "ecommerce_listEcommerceWebhooksV1": {
     "command": "hostinger ecommerce webhooks list",
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks"
+  },
+  "ecommerce_listOrderInvoicesV1": {
+    "command": "hostinger ecommerce orders list-invoices",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices"
+  },
+  "ecommerce_listPrintfulProductSuggestionsV1": {
+    "command": "hostinger ecommerce integrations list-printful-product-suggestions",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions"
   },
   "ecommerce_listProductVariantsV1": {
     "command": "hostinger ecommerce product-variants list",
@@ -1049,6 +1234,16 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels"
   },
+  "ecommerce_listShippingProvidersV1": {
+    "command": "hostinger ecommerce shipping list-providers",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/providers"
+  },
+  "ecommerce_listShippingZonesV1": {
+    "command": "hostinger ecommerce shipping list-zones",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones"
+  },
   "ecommerce_listStoreOrdersV1": {
     "command": "hostinger ecommerce orders list-store",
     "method": "GET",
@@ -1058,6 +1253,36 @@
     "command": "hostinger ecommerce payments list-store-providers",
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers"
+  },
+  "ecommerce_listTaxRegionCountriesV1": {
+    "command": "hostinger ecommerce taxes list-tax-region-countries",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/countries"
+  },
+  "ecommerce_listTaxRegionsV1": {
+    "command": "hostinger ecommerce taxes list-tax-regions",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
+  },
+  "ecommerce_markAnOrderAsRefundedV1": {
+    "command": "hostinger ecommerce orders mark-as-refunded",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded"
+  },
+  "ecommerce_previewProductTypeChangeV1": {
+    "command": "hostinger ecommerce products preview-type-change",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type/preview"
+  },
+  "ecommerce_removeAPaymentMethodV1": {
+    "command": "hostinger ecommerce payments remove-method",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id}"
+  },
+  "ecommerce_resendOrderDigitalProductsEmailV1": {
+    "command": "hostinger ecommerce orders resend-digital-products-email",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend"
   },
   "ecommerce_retrieveAnOrderV1": {
     "command": "hostinger ecommerce orders retrieve",
@@ -1069,40 +1294,160 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret"
   },
+  "ecommerce_sendATestEcommerceWebhookEventV1": {
+    "command": "hostinger ecommerce webhooks send-test-event",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test"
+  },
+  "ecommerce_setATaxRegionRateV1": {
+    "command": "hostinger ecommerce taxes set-tax-region-rate",
+    "method": "PUT",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate"
+  },
   "ecommerce_setStoreShippingV1": {
     "command": "hostinger ecommerce shipping set-store",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/shipping"
+  },
+  "ecommerce_setStoreTaxModelV1": {
+    "command": "hostinger ecommerce stores set-tax-model",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-model"
+  },
+  "ecommerce_sortAllProductsV1": {
+    "command": "hostinger ecommerce products sort-all",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/orders/batch"
+  },
+  "ecommerce_syncProductsFromPrintfulV1": {
+    "command": "hostinger ecommerce integrations sync-products-from-printful",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/sync"
+  },
+  "ecommerce_updateAPaymentMethodV1": {
+    "command": "hostinger ecommerce payments update-method",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id}"
   },
   "ecommerce_updateAProductV1": {
     "command": "hostinger ecommerce products update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}"
   },
+  "ecommerce_updateAShippingRateV1": {
+    "command": "hostinger ecommerce shipping update-rate",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id}"
+  },
+  "ecommerce_updateAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping update-zone",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}"
+  },
+  "ecommerce_updateATaxRegionV1": {
+    "command": "hostinger ecommerce taxes update-tax-region",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}"
+  },
   "ecommerce_updateAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}"
+  },
+  "ecommerce_updateOrderTrackingV1": {
+    "command": "hostinger ecommerce orders update-tracking",
+    "method": "PUT",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking"
   },
   "ecommerce_updateProductVariantsInBatchV1": {
     "command": "hostinger ecommerce product-variants update-in-batch",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/batch"
   },
+  "ecommerce_updateQuickLinkSocialProfilesV1": {
+    "command": "hostinger ecommerce stores update-quick-link-social-profiles",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles"
+  },
   "ecommerce_updateSalesChannelV1": {
     "command": "hostinger ecommerce sales-channels update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels/{sales_channel_id}"
+  },
+  "ecommerce_updateStoreSettingsV1": {
+    "command": "hostinger ecommerce stores update-settings",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/details"
+  },
+  "ecommerce_updateStoreV1": {
+    "command": "hostinger ecommerce stores update",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}"
   },
   "ecommerce_uploadAndAttachAProductImageV1": {
     "command": "hostinger ecommerce products upload-and-attach-image",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/images"
   },
+  "horizons_cloneWebsiteV1": {
+    "command": "hostinger horizons websites clone",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites/{websiteId}/clone"
+  },
+  "horizons_createWebsiteV1": {
+    "command": "hostinger horizons websites create",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites"
+  },
+  "horizons_editWebsiteV1": {
+    "command": "hostinger horizons websites edit",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites/{websiteId}/messages"
+  },
+  "horizons_getWebsiteBuildTaskV1": {
+    "command": "hostinger horizons websites build-task",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}/tasks/{taskId}"
+  },
+  "horizons_getWebsiteDownloadV1": {
+    "command": "hostinger horizons websites download",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}/downloads/current"
+  },
+  "horizons_getWebsiteListV1": {
+    "command": "hostinger horizons websites list",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites"
+  },
+  "horizons_getWebsiteV1": {
+    "command": "hostinger horizons websites get",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}"
+  },
+  "horizons_listWebsiteBackupsV1": {
+    "command": "hostinger horizons websites list-backups",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}/backups"
+  },
+  "horizons_publishWebsiteV1": {
+    "command": "hostinger horizons websites publish",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites/{websiteId}/publish"
+  },
+  "horizons_startWebsiteDownloadV1": {
+    "command": "hostinger horizons websites start-download",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites/{websiteId}/downloads"
+  },
   "hosting_activateWordPressPluginV1": {
-    "command": "hostinger wordpress plugins activate",
+    "command": "hostinger wordpress plugins activate-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate"
+  },
+  "hosting_activateWordPressPluginV2": {
+    "command": "hostinger wordpress plugins activate",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate"
   },
   "hosting_activateWordPressThemeV1": {
     "command": "hostinger wordpress themes activate",
@@ -1138,6 +1483,11 @@
     "command": "hostinger hosting cache clear-website",
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cache/clear"
+  },
+  "hosting_createAccountBackupV1": {
+    "command": "hostinger hosting backups create",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/backups"
   },
   "hosting_createAccountCronJobV1": {
     "command": "hostinger hosting cron-jobs create",
@@ -1225,9 +1575,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/redirects"
   },
   "hosting_deleteWebsiteSubdomainV1": {
-    "command": "hostinger hosting domains delete-website-subdomain",
+    "command": "hostinger hosting domains delete-website-subdomain-deprecated",
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain}"
+  },
+  "hosting_deleteWebsiteSubdomainV2": {
+    "command": "hostinger hosting domains delete-website-subdomain",
+    "method": "DELETE",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}"
   },
   "hosting_deleteWebsiteV1": {
     "command": "hostinger hosting websites delete",
@@ -1235,14 +1590,24 @@
     "path": "/api/hosting/v1/websites/{domain}"
   },
   "hosting_deleteWordPressInstallationV1": {
-    "command": "hostinger wordpress installations delete",
+    "command": "hostinger wordpress installations delete-deprecated",
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}"
   },
+  "hosting_deleteWordPressInstallationV2": {
+    "command": "hostinger wordpress installations delete",
+    "method": "DELETE",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}"
+  },
   "hosting_deployStaticSiteArchiveV1": {
-    "command": "hostinger hosting websites deploy-static-site-archive",
+    "command": "hostinger hosting websites deploy-static-site-archive-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/deploy"
+  },
+  "hosting_deployStaticSiteArchiveV2": {
+    "command": "hostinger hosting websites deploy-static-site-archive",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/deploy"
   },
   "hosting_deployWebsiteGitRepositoryV1": {
     "command": "hostinger hosting git deploy-website-repository",
@@ -1250,14 +1615,24 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy"
   },
   "hosting_deployWordPressPluginV1": {
-    "command": "hostinger wordpress plugins deploy",
+    "command": "hostinger wordpress plugins deploy-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy"
   },
+  "hosting_deployWordPressPluginV2": {
+    "command": "hostinger wordpress plugins deploy",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy"
+  },
   "hosting_deployWordPressThemeV1": {
-    "command": "hostinger wordpress themes deploy",
+    "command": "hostinger wordpress themes deploy-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy"
+  },
+  "hosting_deployWordPressThemeV2": {
+    "command": "hostinger wordpress themes deploy",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy"
   },
   "hosting_detectWordPressInstallationsV1": {
     "command": "hostinger wordpress installations detect",
@@ -1269,10 +1644,20 @@
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable"
   },
+  "hosting_disableSSHAccessV1": {
+    "command": "hostinger hosting ssh disable",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/disable"
+  },
   "hosting_enableCDNV1": {
     "command": "hostinger hosting cdn enable",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable"
+  },
+  "hosting_enableSSHAccessV1": {
+    "command": "hostinger hosting ssh enable",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/enable"
   },
   "hosting_generateAFreeSubdomainV1": {
     "command": "hostinger hosting domains generate-free-subdomain",
@@ -1319,6 +1704,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/content/generations/{generation_id}"
   },
+  "hosting_getGitAutoDeploymentLogsV1": {
+    "command": "hostinger hosting git auto-deployment-logs",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs"
+  },
   "hosting_getGitAutoDeploymentSettingsV1": {
     "command": "hostinger hosting git auto-deployment-settings",
     "method": "GET",
@@ -1333,6 +1723,11 @@
     "command": "hostinger wordpress installations jwt-token",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/jwt-token"
+  },
+  "hosting_getJobStatusV1": {
+    "command": "hostinger hosting jobs status",
+    "method": "GET",
+    "path": "/api/hosting/v1/jobs/{job_id}"
   },
   "hosting_getNode.jsBuildDetailsV1": {
     "command": "hostinger hosting nodejs build",
@@ -1384,10 +1779,20 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/pocketbase"
   },
+  "hosting_getSSHAccessStatusV1": {
+    "command": "hostinger hosting ssh status",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/status"
+  },
   "hosting_getSSLStatusV1": {
     "command": "hostinger hosting ssl status",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/ssl/status"
+  },
+  "hosting_getWebsiteErrorLogsV1": {
+    "command": "hostinger hosting websites error-logs",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/error-logs"
   },
   "hosting_getWebsiteFileContentV1": {
     "command": "hostinger hosting files website-content",
@@ -1410,9 +1815,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/ssl/setup"
   },
   "hosting_installWordPressPluginsV1": {
-    "command": "hostinger wordpress plugins install",
+    "command": "hostinger wordpress plugins install-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install"
+  },
+  "hosting_installWordPressPluginsV2": {
+    "command": "hostinger wordpress plugins install",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install"
   },
   "hosting_installWordPressThemeV1": {
     "command": "hostinger wordpress themes install",
@@ -1423,6 +1833,16 @@
     "command": "hostinger wordpress installations install",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/installations"
+  },
+  "hosting_listAccountBackupRequestsV1": {
+    "command": "hostinger hosting backups list-requests",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/requests"
+  },
+  "hosting_listAccountBackupRestoresV1": {
+    "command": "hostinger hosting backups list-restores",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/restores"
   },
   "hosting_listAccountCronJobsV1": {
     "command": "hostinger hosting cron-jobs list",
@@ -1454,10 +1874,20 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available"
   },
+  "hosting_listBackupSnapshotsV1": {
+    "command": "hostinger hosting backups list-snapshots",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/snapshots"
+  },
   "hosting_listDatabaseRemoteConnectionsV1": {
     "command": "hostinger hosting databases list-remote-connections",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/databases/remote-connections"
+  },
+  "hosting_listGitAutoDeploymentsV1": {
+    "command": "hostinger hosting git list-auto-deployments",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments"
   },
   "hosting_listGitInstallationRepositoriesV1": {
     "command": "hostinger hosting git list-installation-repositories",
@@ -1479,6 +1909,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/themes"
   },
+  "hosting_listMalwareFilesV1": {
+    "command": "hostinger hosting malware list-files",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/malware/files"
+  },
   "hosting_listNode.jsEnvironmentVariablesV1": {
     "command": "hostinger hosting nodejs list-environment-variables",
     "method": "GET",
@@ -1498,6 +1933,11 @@
     "command": "hostinger hosting orders list",
     "method": "GET",
     "path": "/api/hosting/v1/orders"
+  },
+  "hosting_listServiceNoticesV1": {
+    "command": "hostinger hosting service-notices list",
+    "method": "GET",
+    "path": "/api/hosting/v1/service-notices"
   },
   "hosting_listSuggestedWordPressPluginsV1": {
     "command": "hostinger wordpress plugins list-suggested",
@@ -1579,6 +2019,11 @@
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/extensions/reset"
   },
+  "hosting_resetWordPressSiteURLV1": {
+    "command": "hostinger wordpress installations reset-site-url",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset"
+  },
   "hosting_restartNode.jsApplicationV1": {
     "command": "hostinger hosting nodejs restart-application",
     "method": "POST",
@@ -1619,6 +2064,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/status"
   },
+  "hosting_showMalwareScanOverviewV1": {
+    "command": "hostinger hosting malware show-scan-overview",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/malware/overview"
+  },
   "hosting_showMemcachedObjectCacheStatusV1": {
     "command": "hostinger wordpress object-cache show-memcached-status",
     "method": "GET",
@@ -1628,6 +2078,11 @@
     "command": "hostinger wordpress installations show-core-version",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/version"
+  },
+  "hosting_showWordPressSiteURLV1": {
+    "command": "hostinger wordpress installations show-site-url",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/site-url"
   },
   "hosting_startNode.jsBuildV1": {
     "command": "hostinger hosting nodejs start-build",
@@ -1660,9 +2115,14 @@
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle"
   },
   "hosting_toggleMemcachedObjectCacheV1": {
-    "command": "hostinger wordpress object-cache toggle-memcached",
+    "command": "hostinger wordpress object-cache toggle-memcached-deprecated",
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle"
+  },
+  "hosting_toggleMemcachedObjectCacheV2": {
+    "command": "hostinger wordpress object-cache toggle-memcached",
+    "method": "PATCH",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle"
   },
   "hosting_toggleWebsiteCacheV1": {
     "command": "hostinger hosting cache toggle-website",
@@ -1675,14 +2135,24 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/ssl"
   },
   "hosting_uninstallWordPressPluginsV1": {
-    "command": "hostinger wordpress plugins uninstall",
+    "command": "hostinger wordpress plugins uninstall-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall"
   },
+  "hosting_uninstallWordPressPluginsV2": {
+    "command": "hostinger wordpress plugins uninstall",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall"
+  },
   "hosting_uninstallWordPressThemesV1": {
-    "command": "hostinger wordpress themes uninstall",
+    "command": "hostinger wordpress themes uninstall-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall"
+  },
+  "hosting_uninstallWordPressThemesV2": {
+    "command": "hostinger wordpress themes uninstall",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall"
   },
   "hosting_updateGitAutoDeploymentSettingsV1": {
     "command": "hostinger hosting git update-auto-deployment-settings",
@@ -1690,9 +2160,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings"
   },
   "hosting_updateHostingerWordPressPluginV1": {
-    "command": "hostinger wordpress plugins update-hostinger",
+    "command": "hostinger wordpress plugins update-hostinger-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update"
+  },
+  "hosting_updateHostingerWordPressPluginV2": {
+    "command": "hostinger wordpress plugins update-hostinger",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update"
   },
   "hosting_updateNode.jsBuildSettingsV1": {
     "command": "hostinger hosting nodejs update-build-settings",
@@ -1710,9 +2185,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/options"
   },
   "hosting_updatePHPVersionV1": {
-    "command": "hostinger hosting php update-version",
+    "command": "hostinger hosting php update-version-deprecated",
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/version"
+  },
+  "hosting_updatePHPVersionV2": {
+    "command": "hostinger hosting php update-version",
+    "method": "PATCH",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/php/version"
   },
   "hosting_updateWordPressCoreV1": {
     "command": "hostinger wordpress installations update-core",
@@ -1924,6 +2404,216 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_activateFirewallOnVirtualMachineV1": {
+    "command": "hostinger managed-apps firewalls activate-on-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable"
+  },
+  "managed-apps_addFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls add-rule",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules"
+  },
+  "managed-apps_addSSHKeysToVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys add-to-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
+  "managed-apps_createFirewallV1": {
+    "command": "hostinger managed-apps firewalls create",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls"
+  },
+  "managed-apps_deactivateFirewallOnVirtualMachineV1": {
+    "command": "hostinger managed-apps firewalls deactivate-on-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable"
+  },
+  "managed-apps_deleteApplicationV1": {
+    "command": "hostinger managed-apps applications delete",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
+  },
+  "managed-apps_deleteVirtualMachineSnapshotV1": {
+    "command": "hostinger managed-apps snapshots delete-virtual-machine",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot"
+  },
+  "managed-apps_deployApplicationV1": {
+    "command": "hostinger managed-apps applications deploy",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy"
+  },
+  "managed-apps_editFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls edit-rule",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId}"
+  },
+  "managed-apps_getActionV1": {
+    "command": "hostinger managed-apps actions get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId}"
+  },
+  "managed-apps_getApplicationContainersV1": {
+    "command": "hostinger managed-apps applications containers",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers"
+  },
+  "managed-apps_getApplicationLogsV1": {
+    "command": "hostinger managed-apps applications logs",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs"
+  },
+  "managed-apps_getApplicationSettingsV1": {
+    "command": "hostinger managed-apps applications settings",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
+  },
+  "managed-apps_getCatalogAppV1": {
+    "command": "hostinger managed-apps catalog get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}"
+  },
+  "managed-apps_getVirtualMachineMetricsV1": {
+    "command": "hostinger managed-apps virtual-machines metrics",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics"
+  },
+  "managed-apps_getVirtualMachineSnapshotV1": {
+    "command": "hostinger managed-apps snapshots virtual-machine",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot"
+  },
+  "managed-apps_getVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}"
+  },
+  "managed-apps_listActionsV1": {
+    "command": "hostinger managed-apps actions list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions"
+  },
+  "managed-apps_listApplicationsV1": {
+    "command": "hostinger managed-apps applications list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications"
+  },
+  "managed-apps_listCatalogAppsV1": {
+    "command": "hostinger managed-apps catalog list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog"
+  },
+  "managed-apps_listDataCentersV1": {
+    "command": "hostinger managed-apps data-centers list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/data-centers"
+  },
+  "managed-apps_listFirewallsV1": {
+    "command": "hostinger managed-apps firewalls list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls"
+  },
+  "managed-apps_listSSHKeysOnVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys list-on-virtual-machine",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
+  "managed-apps_listVirtualMachinesV1": {
+    "command": "hostinger managed-apps virtual-machines list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines"
+  },
+  "managed-apps_powerOnVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines power-on",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/start"
+  },
+  "managed-apps_recreateVirtualMachineWithApplicationV1": {
+    "command": "hostinger managed-apps virtual-machines recreate-with-application",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate"
+  },
+  "managed-apps_removeFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls remove-rule",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId}"
+  },
+  "managed-apps_removeFirewallV1": {
+    "command": "hostinger managed-apps firewalls remove",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}"
+  },
+  "managed-apps_removeSSHKeysFromVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys remove-from-virtual-machine",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
+  "managed-apps_renameFirewallV1": {
+    "command": "hostinger managed-apps firewalls rename",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}"
+  },
+  "managed-apps_restartApplicationV1": {
+    "command": "hostinger managed-apps applications restart",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart"
+  },
+  "managed-apps_restartVirtualMachineWithoutShutdownV1": {
+    "command": "hostinger managed-apps virtual-machines restart-without-shutdown",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
+  },
+  "managed-apps_restoreVirtualMachineSnapshotV1": {
+    "command": "hostinger managed-apps snapshots restore-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore"
+  },
+  "managed-apps_runApplicationActionV1": {
+    "command": "hostinger managed-apps applications run-action",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction}"
+  },
+  "managed-apps_saveApplicationSettingsV1": {
+    "command": "hostinger managed-apps applications save-settings",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy"
+  },
+  "managed-apps_setVirtualMachineRootPasswordV1": {
+    "command": "hostinger managed-apps virtual-machines set-root-password",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password"
+  },
+  "managed-apps_setupVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines setup",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup"
+  },
+  "managed-apps_startApplicationV1": {
+    "command": "hostinger managed-apps applications start",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start"
+  },
+  "managed-apps_stopApplicationV1": {
+    "command": "hostinger managed-apps applications stop",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop"
+  },
+  "managed-apps_syncFirewallsV1": {
+    "command": "hostinger managed-apps firewalls sync",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync"
+  },
+  "managed-apps_takeVirtualMachineSnapshotV1": {
+    "command": "hostinger managed-apps snapshots take-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot"
+  },
+  "managed-apps_updateApplicationV1": {
+    "command": "hostinger managed-apps applications update",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update"
+  },
   "reach_addFormSubmitterTagsV1": {
     "command": "hostinger reach forms add-submitter-tags",
     "method": "POST",
@@ -2008,6 +2698,11 @@
     "command": "hostinger reach tags create-or-find",
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags"
+  },
+  "reach_createProfileV1": {
+    "command": "hostinger reach profiles create",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles"
   },
   "reach_deleteAContactFieldV1": {
     "command": "hostinger reach contact-fields delete",
@@ -2123,6 +2818,16 @@
     "command": "hostinger reach segments get",
     "method": "GET",
     "path": "/api/reach/v1/segmentation/segments/{segmentUuid}"
+  },
+  "reach_getSendingDomainSPFStatusV1": {
+    "command": "hostinger reach profiles sending-domain-spf-status",
+    "method": "GET",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains/spf"
+  },
+  "reach_getSendingDomainVerificationsV1": {
+    "command": "hostinger reach profiles sending-domain-verifications",
+    "method": "GET",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains/verifications"
   },
   "reach_listAutomationStepsV1": {
     "command": "hostinger reach automations list-steps",
@@ -2244,6 +2949,11 @@
     "method": "PATCH",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}"
   },
+  "reach_renameProfileV1": {
+    "command": "hostinger reach profiles rename",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}"
+  },
   "reach_sendCampaignV1": {
     "command": "hostinger reach campaigns send",
     "method": "POST",
@@ -2283,6 +2993,11 @@
     "command": "hostinger reach profiles update-settings",
     "method": "PATCH",
     "path": "/api/reach/v1/profiles/{profileUuid}/settings"
+  },
+  "reach_updateSendingDomainV1": {
+    "command": "hostinger reach profiles update-sending-domain",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains"
   },
   "v2_getDomainVerificationsDIRECT": {
     "command": "hostinger domains verifications direct",

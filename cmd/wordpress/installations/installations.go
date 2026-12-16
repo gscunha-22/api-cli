@@ -15,12 +15,15 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(CheckIfAreValidCmd)
 	GroupCmd.AddCommand(DeleteCmd)
+	GroupCmd.AddCommand(DeleteDeprecatedCmd)
 	GroupCmd.AddCommand(DetectCmd)
 	GroupCmd.AddCommand(ImportWebsiteCmd)
 	GroupCmd.AddCommand(InstallCmd)
 	GroupCmd.AddCommand(JwtTokenCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(ListCoreUpdatesCmd)
+	GroupCmd.AddCommand(ResetSiteUrlCmd)
 	GroupCmd.AddCommand(ShowCoreVersionCmd)
+	GroupCmd.AddCommand(ShowSiteUrlCmd)
 	GroupCmd.AddCommand(UpdateCoreCmd)
 }

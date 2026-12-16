@@ -15,11 +15,16 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(ConnectSendingDomainCmd)
 	GroupCmd.AddCommand(ConnectedSendingDomainCmd)
+	GroupCmd.AddCommand(CreateCmd)
 	GroupCmd.AddCommand(DeleteSendingDomainCmd)
 	GroupCmd.AddCommand(DomainDnsStatusCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(ListPlanFeatureAccessCmd)
 	GroupCmd.AddCommand(RemainingPlanLimitsCmd)
+	GroupCmd.AddCommand(RenameCmd)
+	GroupCmd.AddCommand(SendingDomainSpfStatusCmd)
+	GroupCmd.AddCommand(SendingDomainVerificationsCmd)
 	GroupCmd.AddCommand(SettingsCmd)
+	GroupCmd.AddCommand(UpdateSendingDomainCmd)
 	GroupCmd.AddCommand(UpdateSettingsCmd)
 }

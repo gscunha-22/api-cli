@@ -4,14 +4,15 @@ Get metrics
 
 ### Synopsis
 
-Retrieve historical metrics for a specified virtual machine.
+Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.
 
 It includes the following metrics:
-- CPU usage
+- CPU usage, including throttling
 - Memory usage
 - Disk usage
-- Network usage
+- Bandwidth
 - Uptime
+- CPU limit
 
 Use this endpoint to monitor VPS performance and resource utilization over time.
 
@@ -22,15 +23,14 @@ hostinger vps virtual-machines metrics <virtual-machine-id> [flags]
 ### Examples
 
 ```
-  hostinger vps virtual-machines metrics 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z
+  hostinger vps virtual-machines metrics 1268054 --period daily
 ```
 
 ### Options
 
 ```
-      --date-from string    
-      --date-to string      
   -h, --help[=true|false]   help for metrics
+      --period string       Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d) (one of: daily, weekly, monthly, 6months)
 ```
 
 ### Options inherited from parent commands
